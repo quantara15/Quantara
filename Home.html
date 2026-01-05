@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quantara Group | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body { scroll-behavior: smooth; }
+    .nav-bg { background:#1f2340; }
+    .gold { color:#d4af37; }
+    footer { background:#1f2340; color:white; }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg nav-bg">
+  <div class="container">
+    <a class="navbar-brand gold fw-bold" href="/">
+      <img src="{% static 'images/quantara-logo.png' %}" height="40">
+      Quantara
+    </a>
+
+    <div class="ms-auto">
+      {% if user.is_authenticated %}
+        <a href="#dashboard" class="btn btn-warning btn-sm">Dashboard</a>
+        <a href="/logout/" class="btn btn-light btn-sm">Logout</a>
+      {% else %}
+        <a href="/login/" class="btn btn-light btn-sm">Login</a>
+        <a href="/signup/" class="btn btn-warning btn-sm">Signup</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section class="text-center p-5 text-white" style="background:#1f2340;">
+  <img src="{% static 'images/quantara-logo.png' %}" height="140" data-aos="zoom-in">
+  <h1 class="fw-bold mt-3" data-aos="fade-up">Precision is Power</h1>
+  <p class="gold" data-aos="fade-up" data-aos-delay="200">
+    Custom websites built with accuracy & excellence
+  </p>
+</section>
+
+<!-- DASHBOARD -->
+{% if user.is_authenticated %}
+<section id="dashboard" class="container my-5">
+  <h2 class="text-center mb-4" data-aos="fade-right">
+    Welcome, {{ user.username }}
+  </h2>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-3" data-aos="fade-up">
+      <div class="card shadow text-center p-4">
+        <h4>👤 Profile</h4>
+        <p>Manage your account</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="card shadow text-center p-4">
+        <h4>📁 My Projects</h4>
+        <a href="/projects/" class="btn btn-warning btn-sm mt-2">
+          View Projects
+        </a>
+      </div>
+    </div>
+
+    {% if user.is_superuser %}
+    <div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="200">
+      <div class="card shadow text-center p-4">
+        <h4>⚙ Admin Panel</h4>
+        <a href="/admin/" class="btn btn-dark btn-sm mt-2">
+          Open Admin
+        </a>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endif %}
+
+<!-- FOOTER -->
+<footer class="text-center p-3 mt-5">
+  © 2026 <span class="gold">Quantara Group</span> | Precision is Power
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+</body>
+</html>
